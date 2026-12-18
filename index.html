@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mis Apps</title>
-<meta name="description" content="Mis Apps: una familia de aplicaciones libres para notas, marcadores, podcasts y códigos 2FA. Sin cuenta, sin rastreadores y sincronizadas con tu propio Nextcloud.">
+<meta name="description" content="Mis Apps: una familia de aplicaciones libres para notas, tareas, marcadores, podcasts y códigos 2FA. Sin cuenta, sin rastreadores y sincronizadas con tu propio Nextcloud.">
 <meta property="og:title" content="Mis Apps">
 <meta property="og:description" content="Apps libres para tu día a día, con tus datos en tu propio Nextcloud.">
 <meta property="og:image" content="https://misapps-labs.github.io/img/mis_notas.png">
@@ -15,7 +15,7 @@
 <style>
 :root{
   --bg:#FFF9F1; --bg-2:#FFF2E3; --surface:#FFFFFF; --text:#26221D; --muted:#6B635A; --line:#EADFD0;
-  --notas:#557331; --notas-l:#809B54;
+  --notas:#557331; --notas-l:#809B54; --tareas:#B8501A; --tareas-l:#FF914D;
   --marc:#1F7A63; --marc-l:#61BBA0; --pod:#297A9D; --pod-l:#4BA3C7; --fa:#3F5F88; --fa-l:#7F99B9;
   --shadow:0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.07);
   color-scheme:light;
@@ -23,14 +23,14 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#15130F; --bg-2:#1D1A15; --surface:#211E19; --text:#F3EDE4; --muted:#B3A99C; --line:#37312A;
-    --notas:#A8C47E; --marc:#7FD3B8; --pod:#7CC3E0; --fa:#A9C2E2;
+    --notas:#A8C47E; --tareas:#FFA46B; --marc:#7FD3B8; --pod:#7CC3E0; --fa:#A9C2E2;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#15130F; --bg-2:#1D1A15; --surface:#211E19; --text:#F3EDE4; --muted:#B3A99C; --line:#37312A;
-  --notas:#A8C47E; --marc:#7FD3B8; --pod:#7CC3E0; --fa:#A9C2E2;
+  --notas:#A8C47E; --tareas:#FFA46B; --marc:#7FD3B8; --pod:#7CC3E0; --fa:#A9C2E2;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
   color-scheme:dark;
 }
@@ -65,7 +65,7 @@ header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 .hero-grid{display:grid;gap:40px;align-items:center}
 @media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr}}
 .hero h1{font-size:clamp(40px,7vw,68px);font-weight:800}
-.hero h1 span{background:linear-gradient(90deg,var(--notas),var(--marc),var(--pod),var(--fa));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{background:linear-gradient(90deg,var(--notas),var(--marc),var(--pod),var(--fa),var(--tareas));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lead{margin-top:20px;font-size:19px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--surface);transition:transform .15s}
@@ -76,10 +76,11 @@ header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 .chip{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);color:var(--muted)}
 .logo-cloud{position:relative;aspect-ratio:1/1;max-width:420px;width:100%;margin:0 auto}
 .logo-cloud img{position:absolute;width:38%;filter:drop-shadow(0 10px 18px rgba(60,40,20,.18));animation:float 7s ease-in-out infinite}
-.logo-cloud img:nth-child(1){left:4%;top:6%;width:44%;animation-delay:0s}
-.logo-cloud img:nth-child(2){right:2%;top:14%;animation-delay:-1.75s}
-.logo-cloud img:nth-child(3){left:10%;bottom:2%;animation-delay:-3.5s}
-.logo-cloud img:nth-child(4){right:8%;bottom:8%;animation-delay:-5.25s}
+.logo-cloud img:nth-child(1){left:31%;top:30%;width:40%;animation-delay:0s}
+.logo-cloud img:nth-child(2){left:0;top:4%;animation-delay:-1.4s}
+.logo-cloud img:nth-child(3){right:0;top:0;animation-delay:-2.8s}
+.logo-cloud img:nth-child(4){left:2%;bottom:0;animation-delay:-4.2s}
+.logo-cloud img:nth-child(5){right:2%;bottom:4%;animation-delay:-5.6s}
 @keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){.logo-cloud img{animation:none}}
 
@@ -174,7 +175,7 @@ footer .logos img{width:28px;height:28px}
     <div>
       <div class="eyebrow">Software libre · Local primero · Nextcloud</div>
       <h1>Tus apps.<br>Tus datos.<br><span>Tu Nextcloud.</span></h1>
-      <p class="lead">Mis Apps es una familia de aplicaciones libres para el día a día: notas, marcadores, podcasts y códigos de verificación. Funcionan sin cuenta y sin conexión, y si quieres se sincronizan con tu propio servidor.</p>
+      <p class="lead">Mis Apps es una familia de aplicaciones libres para el día a día: notas, tareas, marcadores, podcasts y códigos de verificación. Funcionan sin cuenta y sin conexión, y si quieres se sincronizan con tu propio servidor.</p>
       <div class="cta">
         <a class="btn primary" href="#apps">Conocer las apps</a>
         <a class="btn" href="https://github.com/MisApps-labs">
@@ -188,8 +189,9 @@ footer .logos img{width:28px;height:28px}
     </div>
     <div class="logo-cloud" aria-hidden="true">
       <img src="img/mis_notas.png" alt="">
-      <img src="img/mis_marcadores.png" alt="">
+      <img src="img/mis_tareas.png" alt="">
       <img src="img/mispodcast.png" alt="">
+      <img src="img/mis_marcadores.png" alt="">
       <img src="img/mis_2fa.png" alt="">
     </div>
   </div>
@@ -209,7 +211,7 @@ footer .logos img{width:28px;height:28px}
       <div class="card principle">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.78A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19z"/></svg></div>
         <h3>Tu propio servidor</h3>
-        <p>Sincronizan con tu Nextcloud mediante WebDAV. No hay servidores de Mis Apps por medio.</p>
+        <p>Sincronizan con tu Nextcloud mediante WebDAV o CalDAV. No hay servidores de Mis Apps por medio.</p>
       </div>
       <div class="card principle">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
@@ -238,7 +240,7 @@ footer .logos img{width:28px;height:28px}
 <section id="apps" class="apps">
   <div class="wrap">
     <div class="eyebrow">Las apps</div>
-    <h2 class="sec-title">Cuatro apps, una misma forma de hacer las cosas</h2>
+    <h2 class="sec-title">Cinco apps, una misma forma de hacer las cosas</h2>
     <p class="lead">Mis Notas ya está en Google Play; el resto se instala desde la sección <em>Releases</em> de cada repositorio.</p>
 
     <article class="app" style="--c:var(--notas)">
@@ -268,6 +270,25 @@ footer .logos img{width:28px;height:28px}
       </div>
     </article>
 
+    <article class="app" style="--c:var(--tareas)">
+      <img src="img/mis_tareas.png" alt="Logo de Mis Tareas">
+      <div>
+        <h3>Mis Tareas</h3>
+        <p class="tag">Tan sencilla como la lista de la compra.</p>
+        <p class="desc">Abres una lista, escribes y pulsas Intro. Detrás hay recordatorios, subtareas, tareas que se repiten y listas compartidas con tu familia a través de Nextcloud.</p>
+        <div class="platforms"><span class="pf">Android</span><span class="pf">Nextcloud Tasks</span><span class="pf">CalDAV</span><span class="pf">Markdown</span></div>
+      </div>
+      <div>
+        <ul>
+          <li>Entrada inteligente: «Pagar alquiler el viernes !»</li>
+          <li>Compra agrupada por secciones del súper, que aprende de tus cambios</li>
+          <li>Recordatorios, tareas que se repiten y resumen diario</li>
+          <li>Compatible con Thunderbird, Apple Recordatorios, Tasks.org y Obsidian</li>
+          <li>Listas compartidas con permisos de edición o lectura</li>
+        </ul>
+        <div class="links"><a href="https://github.com/MisApps-labs/Mis_Tareas">Código y descargas</a></div>
+      </div>
+    </article>
 
     <article class="app" style="--c:var(--marc)">
       <img src="img/mis_marcadores.png" alt="Logo de Mis Marcadores">
@@ -353,7 +374,7 @@ footer .logos img{width:28px;height:28px}
         <rect x="260" y="110" width="250" height="120" rx="22" fill="#0082C9"/>
         <path d="M300 160a14 14 0 1 0 0 .1M340 160a20 20 0 1 0 0 .1M380 160a14 14 0 1 0 0 .1" stroke="#fff" stroke-width="7" fill="none" transform="translate(0 0)"/>
         <text x="290" y="205" fill="#fff" style="font:700 18px Outfit,sans-serif">Tu Nextcloud</text>
-        <text x="290" y="223" fill="#D6EEFB" style="font:500 12px Inter,sans-serif">WebDAV · GPodder · HTTPS</text>
+        <text x="290" y="223" fill="#D6EEFB" style="font:500 12px Inter,sans-serif">WebDAV · CalDAV · GPodder</text>
       </svg>
       <ol class="steps">
         <li><div><b>Usa la app sin cuenta</b><span>Todo funciona en local desde el primer momento.</span></div></li>
@@ -374,6 +395,7 @@ footer .logos img{width:28px;height:28px}
         <thead><tr><th>App</th><th>Plataformas</th><th>Sincronización</th><th>Cifrado en el servidor</th></tr></thead>
         <tbody>
           <tr><td><span class="dot" style="background:var(--notas)"></span>Mis Notas</td><td>Android (también Google Play), Windows, macOS, Linux, Chrome, Firefox</td><td>Nextcloud, ownCloud o cualquier WebDAV</td><td>De extremo a extremo (AES-256-GCM)</td></tr>
+          <tr><td><span class="dot" style="background:var(--tareas)"></span>Mis Tareas</td><td>Android</td><td>Nextcloud Tasks (CalDAV) o Markdown (WebDAV)</td><td>El de tu servidor</td></tr>
           <tr><td><span class="dot" style="background:var(--marc)"></span>Mis Marcadores</td><td>Android, Chrome, Firefox</td><td>Nextcloud (WebDAV)</td><td>El de tu servidor</td></tr>
           <tr><td><span class="dot" style="background:var(--pod)"></span>Mis Podcast</td><td>Android, Android Auto</td><td>Nextcloud (WebDAV o GPodder)</td><td>El de tu servidor</td></tr>
           <tr><td><span class="dot" style="background:var(--fa)"></span>Mis 2FA</td><td>Android</td><td>Nextcloud (WebDAV)</td><td>De extremo a extremo (AES-256-GCM)</td></tr>
@@ -388,7 +410,7 @@ footer .logos img{width:28px;height:28px}
     <div class="eyebrow">Preguntas frecuentes</div>
     <h2 class="sec-title">Antes de empezar</h2>
     <details><summary>¿Necesito Nextcloud para usarlas?</summary><p>No. Todas las apps funcionan perfectamente sin conexión y sin cuenta. Nextcloud solo hace falta si quieres tener tus datos en varios dispositivos o una copia fuera del móvil.</p></details>
-    <details><summary>¿Y si no uso Nextcloud?</summary><p>Mis Notas funciona también con ownCloud y con cualquier servidor WebDAV (Synology, Seafile, Koofr, rclone…). El resto de apps sincronizan por WebDAV con Nextcloud.</p></details>
+    <details><summary>¿Y si no uso Nextcloud?</summary><p>Mis Notas funciona también con ownCloud y con cualquier servidor WebDAV (Synology, Seafile, Koofr, rclone…). Mis Tareas habla CalDAV con Nextcloud Tasks, Radicale, Baïkal o Fastmail, o guarda Markdown en cualquier WebDAV. El resto de apps sincronizan por WebDAV con Nextcloud.</p></details>
     <details><summary>¿Cuánto cuestan?</summary><p>Nada. Son software libre bajo licencia GNU GPL v3, sin anuncios ni compras dentro de la app.</p></details>
     <details><summary>¿Dónde las descargo?</summary><p>Mis Notas para Android está en <a href="https://play.google.com/store/apps/details?id=com.ferlagod.misnotas&amp;hl=es">Google Play</a>. Para el resto, en la sección <em>Releases</em> del repositorio de cada app en GitHub encontrarás el <code>.apk</code> para Android y los instaladores de escritorio (<code>.msi</code>, <code>.dmg</code>, <code>.deb</code>, <code>.rpm</code>, AppImage y Arch). La extensión de Mis Notas para Firefox está en <a href="https://addons.mozilla.org/es-ES/firefox/addon/misnotas/">addons.mozilla.org</a>.</p></details>
     <details><summary>¿Recogéis algún dato?</summary><p>No. Las apps no llevan rastreadores, analíticas ni servicios de Google. Solo se conectan a tu servidor Nextcloud y, en el caso de Mis Podcast, a los catálogos y feeds de los podcasts que eliges.</p></details>
@@ -400,7 +422,7 @@ footer .logos img{width:28px;height:28px}
 <footer>
   <div class="wrap">
     <div class="logos" aria-hidden="true">
-      <img src="img/mis_notas.png" alt=""><img src="img/mis_marcadores.png" alt=""><img src="img/mispodcast.png" alt=""><img src="img/mis_2fa.png" alt="">
+      <img src="img/mis_notas.png" alt=""><img src="img/mis_tareas.png" alt=""><img src="img/mis_marcadores.png" alt=""><img src="img/mispodcast.png" alt=""><img src="img/mis_2fa.png" alt="">
     </div>
     <div>Mis Apps · Software libre bajo GPL v3 · <a href="https://github.com/MisApps-labs">github.com/MisApps-labs</a></div>
   </div>
