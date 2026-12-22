@@ -319,14 +319,15 @@ footer .logos img{width:28px;height:28px}
         <h3>Mis Podcast</h3>
         <p class="tag">Un reproductor de podcasts moderno, libre y privado.</p>
         <p class="desc">Descubre podcasts, suscríbete y escúchalos sin conexión. También reproduce tus carpetas de audio locales y funciona en el coche con Android Auto.</p>
-        <div class="platforms"><span class="pf">Android</span><span class="pf">Android Auto</span><span class="pf">Podcasting 2.0</span></div>
+        <div class="platforms"><span class="pf">Android</span><span class="pf">Android Auto</span><span class="pf">Podcasting 2.0</span><span class="pf">WebDAV</span></div>
       </div>
       <div>
         <ul>
           <li>Transcripciones, capítulos y créditos (Podcasting 2.0)</li>
           <li>Cola permanente con orden inteligente</li>
           <li>Carpetas de audio locales con carátulas</li>
-          <li>Sincronización con Nextcloud por WebDAV o GPodder</li>
+          <li>Sincroniza con Nextcloud, ownCloud o cualquier WebDAV, o por GPodder</li>
+          <li>Inicio de sesión desde el navegador y prueba de conexión que te dice qué falla</li>
           <li>Importa OPML y suscripciones de AntennaPod</li>
         </ul>
         <div class="links"><a href="https://github.com/MisApps-labs/MisPodcast">Código y descargas</a></div>
@@ -378,7 +379,7 @@ footer .logos img{width:28px;height:28px}
       </svg>
       <ol class="steps">
         <li><div><b>Usa la app sin cuenta</b><span>Todo funciona en local desde el primer momento.</span></div></li>
-        <li><div><b>Crea una contraseña de aplicación</b><span>En Nextcloud: Ajustes personales → Seguridad. Mis Notas y su extensión también permiten iniciar sesión en el navegador, sin copiar nada a mano.</span></div></li>
+        <li><div><b>Crea una contraseña de aplicación</b><span>En Nextcloud: Ajustes personales → Seguridad. Mis Notas, su extensión y Mis Podcast también permiten iniciar sesión en el navegador, sin copiar nada a mano.</span></div></li>
         <li><div><b>Conecta la app</b><span>Introduce la dirección del servidor, tu usuario y esa contraseña.</span></div></li>
         <li><div><b>Olvídate</b><span>La sincronización es automática: al abrir, al editar y en segundo plano. En Mis Notas y Mis 2FA, además, cifrada de extremo a extremo.</span></div></li>
       </ol>
@@ -397,7 +398,7 @@ footer .logos img{width:28px;height:28px}
           <tr><td><span class="dot" style="background:var(--notas)"></span>Mis Notas</td><td>Android (también Google Play), Windows, macOS, Linux, Chrome, Firefox</td><td>Nextcloud, ownCloud o cualquier WebDAV</td><td>De extremo a extremo (AES-256-GCM)</td></tr>
           <tr><td><span class="dot" style="background:var(--tareas)"></span>Mis Tareas</td><td>Android</td><td>Nextcloud Tasks (CalDAV) o Markdown (WebDAV)</td><td>El de tu servidor</td></tr>
           <tr><td><span class="dot" style="background:var(--marc)"></span>Mis Marcadores</td><td>Android, Chrome, Firefox</td><td>Nextcloud (WebDAV)</td><td>El de tu servidor</td></tr>
-          <tr><td><span class="dot" style="background:var(--pod)"></span>Mis Podcast</td><td>Android, Android Auto</td><td>Nextcloud (WebDAV o GPodder)</td><td>El de tu servidor</td></tr>
+          <tr><td><span class="dot" style="background:var(--pod)"></span>Mis Podcast</td><td>Android, Android Auto</td><td>Nextcloud, ownCloud o cualquier WebDAV; también GPodder</td><td>El de tu servidor</td></tr>
           <tr><td><span class="dot" style="background:var(--fa)"></span>Mis 2FA</td><td>Android</td><td>Nextcloud (WebDAV)</td><td>De extremo a extremo (AES-256-GCM)</td></tr>
         </tbody>
       </table>
@@ -410,7 +411,7 @@ footer .logos img{width:28px;height:28px}
     <div class="eyebrow">Preguntas frecuentes</div>
     <h2 class="sec-title">Antes de empezar</h2>
     <details><summary>¿Necesito Nextcloud para usarlas?</summary><p>No. Todas las apps funcionan perfectamente sin conexión y sin cuenta. Nextcloud solo hace falta si quieres tener tus datos en varios dispositivos o una copia fuera del móvil.</p></details>
-    <details><summary>¿Y si no uso Nextcloud?</summary><p>Mis Notas funciona también con ownCloud y con cualquier servidor WebDAV (Synology, Seafile, Koofr, rclone…). Mis Tareas habla CalDAV con Nextcloud Tasks, Radicale, Baïkal o Fastmail, o guarda Markdown en cualquier WebDAV. El resto de apps sincronizan por WebDAV con Nextcloud.</p></details>
+    <details><summary>¿Y si no uso Nextcloud?</summary><p>Mis Notas y Mis Podcast funcionan también con ownCloud y con cualquier servidor WebDAV (Synology, Seafile, Koofr, rclone…). Mis Podcast admite además certificados propios (autofirmados). Mis Tareas habla CalDAV con Nextcloud Tasks, Radicale, Baïkal o Fastmail, o guarda Markdown en cualquier WebDAV. El resto de apps sincronizan por WebDAV con Nextcloud.</p></details>
     <details><summary>¿Cuánto cuestan?</summary><p>Nada. Son software libre bajo licencia GNU GPL v3, sin anuncios ni compras dentro de la app.</p></details>
     <details><summary>¿Dónde las descargo?</summary><p>Mis Notas para Android está en <a href="https://play.google.com/store/apps/details?id=com.ferlagod.misnotas&amp;hl=es">Google Play</a>. Para el resto, en la sección <em>Releases</em> del repositorio de cada app en GitHub encontrarás el <code>.apk</code> para Android y los instaladores de escritorio (<code>.msi</code>, <code>.dmg</code>, <code>.deb</code>, <code>.rpm</code>, AppImage y Arch). La extensión de Mis Notas para Firefox está en <a href="https://addons.mozilla.org/es-ES/firefox/addon/misnotas/">addons.mozilla.org</a>.</p></details>
     <details><summary>¿Recogéis algún dato?</summary><p>No. Las apps no llevan rastreadores, analíticas ni servicios de Google. Solo se conectan a tu servidor Nextcloud y, en el caso de Mis Podcast, a los catálogos y feeds de los podcasts que eliges.</p></details>
